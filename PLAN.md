@@ -1,0 +1,7 @@
+# PLAN 
+
+1. Board representation — bitboards (64-bit ints, one per piece type/color) over an 0x88 or array board. More setup cost but every move-gen and attack-detection operation becomes bit twiddling, which is fast and, frankly, fun.
+2. Move generation — start with basic generation, then magic bitboards for sliding pieces (rook/bishop/queen) once things work. Validate with perft tests (well-known node counts for given positions) — this catches bugs cheaply before you build anything on top.
+3. Search — minimax → alpha-beta pruning → iterative deepening → transposition tables (Zobrist hashing) → move ordering (killer moves, MVV-LVA) → quiescence search. Each of these is a self-contained, well-documented upgrade added incrementally.
+4. Evaluation — start with material count + piece-square tables. once the classical eval works, fitting an NNUE-style small neural net evaluator from self-play data is a very natural extension and it's where a lot of current engine strength comes from.
+5. UCI protocol — implement the Universal Chess Interface to plug the engine into a real GUI (e.g. Arena, CuteChess) for testing and watching it actually play, which is enormously more motivating than console output.
